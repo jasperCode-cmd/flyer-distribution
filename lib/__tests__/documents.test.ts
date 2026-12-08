@@ -259,7 +259,7 @@ test("an FDH quote: the logo, FDH's details, the quote terms and no bank details
   for (const expected of [
     "Quote",
     "QUO-1001",
-    "Flat 11, Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR",
+    "Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR",
     "flyerdistributionhampshire@gmail.com",
     "www.flyerdistributionhampshire.co.uk",
     "Valid until 17 November 2026",

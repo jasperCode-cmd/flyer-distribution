@@ -7,10 +7,10 @@
 // can use it, in the browser or on the server.
 
 // One line each, as in the site footer and the email footers.
-export const FDH_ADDRESS_LINES = ["Flat 11, Forest Reach", "184 Ringwood Road", "St. Leonards", "Ringwood", "BH24 2NR"] as const;
+export const FDH_ADDRESS_LINES = ["Forest Reach", "184 Ringwood Road", "St. Leonards", "Ringwood", "BH24 2NR"] as const;
 
 // On a single line, as in the privacy policy, llms.txt and the PDFs:
-// "Flat 11, Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR".
+// "Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR".
 export const FDH_ADDRESS = FDH_ADDRESS_LINES.join(", ");
 
 // As a schema.org PostalAddress, for the structured data.

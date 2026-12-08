@@ -62,7 +62,7 @@ const EXACT = [
   "Dan Whitby",
   "Co-Founder, Flyer Distribution Hampshire",
   "Flyer Distribution Hampshire",
-  "Flat 11, Forest Reach",
+  "Forest Reach",
   "184 Ringwood Road",
   "St. Leonards",
   "Ringwood",

@@ -15,12 +15,12 @@ import { LDB_DOCUMENTS } from "@/lib/documents/business/ldb";
 const read = (file: string) => readFileSync(file, "utf8");
 
 test("the address in its three forms", () => {
-  assert.deepEqual([...FDH_ADDRESS_LINES], ["Flat 11, Forest Reach", "184 Ringwood Road", "St. Leonards", "Ringwood", "BH24 2NR"]);
-  assert.equal(FDH_ADDRESS, "Flat 11, Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR");
+  assert.deepEqual([...FDH_ADDRESS_LINES], ["Forest Reach", "184 Ringwood Road", "St. Leonards", "Ringwood", "BH24 2NR"]);
+  assert.equal(FDH_ADDRESS, "Forest Reach, 184 Ringwood Road, St. Leonards, Ringwood, BH24 2NR");
   // In this order, as the structured data had it.
   assert.deepEqual(Object.entries(FDH_POSTAL_ADDRESS), [
     ["@type", "PostalAddress"],
-    ["streetAddress", "Flat 11, Forest Reach, 184 Ringwood Road, St. Leonards"],
+    ["streetAddress", "Forest Reach, 184 Ringwood Road, St. Leonards"],
     ["addressLocality", "Ringwood"],
     ["addressRegion", "Dorset"],
     ["postalCode", "BH24 2NR"],
@@ -50,8 +50,8 @@ test("the automatic emails' footer gives it a line at a time, in the HTML and th
     buildApplicantThankYouEmail({ fullName: "Sam Test" }),
   ];
   for (const email of emails) {
-    assert.ok(email.html.includes(">Flat 11, Forest Reach<br>184 Ringwood Road<br>St. Leonards<br>Ringwood<br>BH24 2NR</p>"), email.subject);
-    assert.ok(email.text.includes("\nFlyer Distribution Hampshire\nFlat 11, Forest Reach\n184 Ringwood Road\nSt. Leonards\nRingwood\nBH24 2NR\nflyerdistributionhampshire@gmail.com\n"), email.subject);
+    assert.ok(email.html.includes(">Forest Reach<br>184 Ringwood Road<br>St. Leonards<br>Ringwood<br>BH24 2NR</p>"), email.subject);
+    assert.ok(email.text.includes("\nFlyer Distribution Hampshire\nForest Reach\n184 Ringwood Road\nSt. Leonards\nRingwood\nBH24 2NR\nflyerdistributionhampshire@gmail.com\n"), email.subject);
   }
 });
 
@@ -60,16 +60,17 @@ test("FDH's quotes and invoices print it on one line; LDB's keep their own addre
   assert.deepEqual(LDB_DOCUMENTS.addressLines, ["Office 21", "18 Christchurch Road", "Bournemouth", "BH1 3NE"]);
 });
 
-test("the old form of the address is gone everywhere: no Forest Reach without Flat 11, no St Leonards without the full stop next to it", () => {
+test("the old forms of the address are gone everywhere: no flat number, no St Leonards without the full stop next to it", () => {
   const files = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-      e.isDirectory() ? files(join(dir, e.name)) : /\.(tsx?|mts|txt|md|json|html)$/.test(e.name) ? [join(dir, e.name)] : []
+      e.isDirectory() ? files(join(dir, e.name)) : /\.(tsx?|mts|mjs|txt|md|json|html|sql|prisma)$/.test(e.name) ? [join(dir, e.name)] : []
     );
-  const all = ["app", "components", "lib", "public", "scripts"].flatMap(files).filter((f) => f !== join("lib", "__tests__", "fdh-address.test.ts"));
+  const all = ["app", "components", "lib", "prisma", "public", "scripts"].flatMap(files).filter((f) => f !== join("lib", "__tests__", "fdh-address.test.ts"));
   assert.ok(all.length > 100);
   for (const f of all) {
     const text = read(f);
-    assert.doesNotMatch(text, /(?<!Flat )11,? Forest Reach/, f);
+    // The flat number was dropped from the address on 8 December 2026.
+    assert.doesNotMatch(text, /Flat\s*11|\b11,? Forest Reach/i, f);
     assert.doesNotMatch(text, /Forest Reach,? St\.? Leonards/, f);
     assert.doesNotMatch(text, /St Leonards,? Ringwood,? BH24/, f);
   }
