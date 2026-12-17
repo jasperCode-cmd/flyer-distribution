@@ -64,7 +64,7 @@ export default function HomePage() {
       <section id="hero" className="relative bg-blue-900 text-white overflow-hidden">
         <HeroVideo>
           {/* Content */}
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-8">
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
             {/* Text, left-aligned in the container, at most 700px wide from
                 1024px up, where the shade is darkest behind it. */}
             <div className="lg:max-w-[700px]">
