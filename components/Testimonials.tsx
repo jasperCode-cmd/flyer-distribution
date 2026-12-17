@@ -266,7 +266,7 @@ export default function Testimonials({ exclude = [] }: { exclude?: string[] }) {
           onMouseLeave={() => setPaused(false)}
         >
           <div
-            className="relative mx-auto max-w-2xl xl:max-w-5xl h-[352px] sm:h-[396px] [--step:76%] [--side-scale:0.86] [--side-opacity:0.68] [--far-scale:0.72] [--far-opacity:0] xl:[--step:106%] xl:[--side-scale:0.92] xl:[--side-opacity:0.8] xl:[--far-scale:0.8] xl:[--far-opacity:0.4]"
+            className="relative mx-auto max-w-2xl xl:max-w-5xl h-[352px] sm:h-[396px] [--step:76%] [--side-scale:0.86] [--side-opacity:0.68] [--far-scale:0.72] [--far-opacity:0] xl:[--step:96%] xl:[--side-scale:0.9] xl:[--side-opacity:0.8] xl:[--far-scale:0.78] xl:[--far-opacity:0]"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
