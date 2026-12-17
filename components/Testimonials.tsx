@@ -100,7 +100,7 @@ const testimonials: Testimonial[] = [
     businessLine: "The Relocation Specialists, The Healing Hub and Elisha's Pampered Paws",
     quote:
       "Really pleased with the service! Everything was handled efficiently, and the flyers were distributed exactly within the area I wanted to target. Communication was great throughout, and the pricing was very reasonable compared with other distributors I contacted. The whole process was straightforward and reliable, and I'd definitely use the service again. Highly recommend!",
-    quoteClassName: "text-xs sm:text-sm leading-snug line-clamp-6 sm:line-clamp-none",
+    quoteClassName: "text-xs sm:text-sm leading-snug line-clamp-6 sm:line-clamp-7",
     header: (
       <div className="flex items-center justify-center gap-1.5">
         <Image
@@ -266,7 +266,7 @@ export default function Testimonials({ exclude = [] }: { exclude?: string[] }) {
           onMouseLeave={() => setPaused(false)}
         >
           <div
-            className="relative mx-auto max-w-2xl h-[352px] sm:h-[452px]"
+            className="relative mx-auto max-w-2xl xl:max-w-5xl h-[352px] sm:h-[396px] [--step:76%] [--side-scale:0.86] [--side-opacity:0.68] [--far-scale:0.72] [--far-opacity:0] xl:[--step:106%] xl:[--side-scale:0.92] xl:[--side-opacity:0.8] xl:[--far-scale:0.8] xl:[--far-opacity:0.4]"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -274,8 +274,12 @@ export default function Testimonials({ exclude = [] }: { exclude?: string[] }) {
               const diff = circularDiff(i, index, count);
               const abs = Math.abs(diff);
               const isCenter = diff === 0;
-              const scale = isCenter ? 1 : abs === 1 ? 0.86 : 0.72;
-              const opacity = isCenter ? 1 : abs === 1 ? 0.68 : 0;
+              // Spacing, size and fade of the side cards come from CSS
+              // variables on the track, so phones keep them tucked in close
+              // and desktop spreads them out with a faint second card each
+              // side, with no layout jump on load.
+              const scale = isCenter ? "1" : abs === 1 ? "var(--side-scale)" : "var(--far-scale)";
+              const opacity = isCenter ? "1" : abs === 1 ? "var(--side-opacity)" : abs === 2 ? "var(--far-opacity)" : "0";
 
               return (
                 <div
@@ -283,13 +287,13 @@ export default function Testimonials({ exclude = [] }: { exclude?: string[] }) {
                   aria-hidden={!isCenter}
                   className="absolute top-1/2 left-1/2 transition-all duration-700 ease-out"
                   style={{
-                    transform: `translate(-50%, -50%) translateX(${diff * 76}%) scale(${scale})`,
+                    transform: `translate(-50%, -50%) translateX(calc(${diff} * var(--step))) scale(${scale})`,
                     opacity,
-                    zIndex: isCenter ? 20 : abs === 1 ? 10 : 0,
+                    zIndex: isCenter ? 20 : abs === 1 ? 10 : abs === 2 ? 5 : 0,
                     pointerEvents: isCenter ? "auto" : "none",
                   }}
                 >
-                  <div className="w-64 h-[332px] sm:w-80 sm:h-[432px] bg-white rounded-lg border border-gray-200 shadow-lg p-5 sm:p-6 flex flex-col">
+                  <div className="w-64 h-[332px] sm:w-80 sm:h-[376px] xl:w-[340px] bg-white rounded-lg border border-gray-200 shadow-lg p-5 sm:p-6 flex flex-col">
                     <div className="h-14 flex items-center justify-center mb-4 shrink-0">
                       {t.header}
                     </div>
