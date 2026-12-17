@@ -70,7 +70,7 @@ test("the four files as uploaded: H.264 video with no sound, ready to start befo
 
 test("the hero: HeroVideo around the text, with no van panel, no roofs photo and no other image", () => {
   assert.match(PAGE, /^import HeroVideo from "@\/components\/HeroVideo";$/m);
-  assert.match(HERO, /^<section id="hero" className="relative bg-blue-900 text-white overflow-hidden">\s*<HeroVideo>\s*\{\/\* Content \*\/\}\s*<div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">/);
+  assert.match(HERO, /^<section id="hero" className="relative bg-blue-900 text-white overflow-hidden">\s*<HeroVideo>\s*\{\/\* Content \*\/\}\s*<div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">/);
   assert.match(HERO, /<HeroCaseStudyTeaser \/>\s*<\/div>\s*<\/div>\s*<\/HeroVideo>\s*$/);
   // Left-aligned in the container, at most 700px wide from 1024px up.
   assert.match(HERO, /<div className="lg:max-w-\[700px\]">\s*<p className="text-blue-300 text-sm font-semibold uppercase tracking-widest mb-4">/);
