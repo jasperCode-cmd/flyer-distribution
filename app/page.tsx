@@ -149,14 +149,28 @@ export default function HomePage() {
       {/* Trust signals */}
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="text-2xl sm:text-3xl font-bold text-blue-900 text-center mb-12">
-            Why Choose Us?
-          </h2>
-          <TrustCards />
-          <div className="text-center mt-10">
+          <div className="mb-6 md:mb-8 md:flex md:items-end md:justify-between md:gap-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-blue-900">
+                Why Choose Us?
+              </h2>
+              <p className="mt-2 text-gray-600 text-base md:text-lg">
+                <span className="md:hidden">Tap a photo to open it.</span>
+                <span className="hidden md:inline">Three reasons local businesses book us. Hover or tap to open one.</span>
+              </p>
+            </div>
             <Link
               href="/case-studies"
-              className="text-blue-700 hover:text-blue-900 font-semibold text-sm underline underline-offset-2"
+              className="hidden md:inline text-blue-700 hover:text-blue-900 font-semibold underline underline-offset-2 shrink-0"
+            >
+              See our case studies →
+            </Link>
+          </div>
+          <TrustCards />
+          <div className="mt-6 md:hidden">
+            <Link
+              href="/case-studies"
+              className="text-blue-700 hover:text-blue-900 font-semibold underline underline-offset-2"
             >
               See our case studies →
             </Link>

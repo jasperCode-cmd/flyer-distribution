@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const cards = [
   {
@@ -75,35 +75,24 @@ const cards = [
 ];
 
 export default function TrustCards() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  // Phones: one panel open at a time, and all can be closed. Desktop: one is
+  // always open, chosen by hover, focus or tap.
+  const [phoneOpen, setPhoneOpen] = useState<number | null>(0);
+  const [deskOpen, setDeskOpen] = useState(0);
 
   return (
-    <div ref={ref}>
-      {/* Phones: tappable panels with a photo behind each one. One is open at
-          a time; the first starts open. */}
-      <div className="md:hidden flex flex-col gap-3">
+    <div>
+      {/* Phones: tall photo strips. The open one shows its photo with a navy
+          caption box; the closed ones are slim strips with a plus. */}
+      <div className="md:hidden flex flex-col gap-2.5">
         {cards.map((item, i) => {
-          const open = openIndex === i;
+          const open = phoneOpen === i;
           return (
-            <div key={item.title} className="relative overflow-hidden rounded-xl shadow-sm">
+            <div
+              key={item.title}
+              className="relative overflow-hidden rounded-2xl bg-[#172554] transition-[height] duration-500 ease-out motion-reduce:transition-none"
+              style={{ height: open ? 390 : 88 }}
+            >
               <Image
                 src={item.image}
                 alt=""
@@ -115,80 +104,109 @@ export default function TrustCards() {
               <div
                 aria-hidden="true"
                 className={`absolute inset-0 transition-colors duration-300 motion-reduce:transition-none ${
-                  open ? "bg-[#172554]/85" : "bg-[#172554]/65"
+                  open ? "bg-[#172554]/10" : "bg-[#172554]/70"
                 }`}
               />
-              <h3 className="relative">
+              <h3 className="absolute inset-0 m-0">
                 <button
                   type="button"
                   id={`why-us-button-${i}`}
                   aria-expanded={open}
                   aria-controls={`why-us-panel-${i}`}
-                  onClick={() => setOpenIndex(open ? null : i)}
-                  className={`flex w-full gap-3 px-5 text-left text-white transition-[min-height,padding] duration-300 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#facc15] ${
-                    open ? "min-h-[136px] items-end pt-5 pb-3" : "min-h-[84px] items-center py-4"
+                  onClick={() => setPhoneOpen(open ? null : i)}
+                  className={`flex h-full w-full gap-3 px-5 text-left text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#facc15] ${
+                    open ? "items-start pt-4 justify-end" : "items-center"
                   }`}
                 >
-                  {item.icon("w-8 h-8 shrink-0 text-white")}
-                  <span className="flex-1 text-lg font-semibold leading-snug">{item.title}</span>
-                  <svg
-                    className={`w-6 h-6 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                  {open ? (
+                    <span className="sr-only">{item.title}, close</span>
+                  ) : (
+                    <>
+                      {item.icon("w-7 h-7 shrink-0 text-white")}
+                      <span className="flex-1 text-lg font-bold leading-snug">{item.title}</span>
+                      <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </>
+                  )}
                 </button>
               </h3>
               <div
                 id={`why-us-panel-${i}`}
                 role="region"
                 aria-labelledby={`why-us-button-${i}`}
-                className="relative grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none"
-                style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+                hidden={!open}
+                className="pointer-events-none absolute left-3.5 right-3.5 bottom-3.5 rounded-xl bg-[#172554] px-5 py-4"
               >
-                <div className="overflow-hidden">
-                  <p className="px-5 pb-6 text-base leading-relaxed text-blue-50">{item.body}</p>
-                </div>
+                <p className="flex items-center gap-2.5 text-white text-xl font-bold leading-tight">
+                  {item.icon("w-6 h-6 shrink-0 text-yellow-400")}
+                  {item.title}
+                </p>
+                <p className="mt-2 text-blue-100 text-base leading-relaxed">{item.body}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Tablets and up: the three cards side by side, as before. */}
-      <div className="hidden md:grid md:grid-cols-3 gap-8">
-      {cards.map((item, i) => (
-        /* Outer wrapper handles the entrance fade-up with staggered delay */
-        <div
-          key={item.title}
-          className={`transition-[opacity,transform] duration-500 ease-out ${
-            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-          }`}
-          style={{ transitionDelay: `${i * 130}ms` }}
-        >
-          {/* Inner card handles hover interactivity independently (no delay) */}
-          <div className="group relative text-center p-6 rounded-lg bg-blue-50 border border-blue-100 shadow-sm hover:scale-[1.02] hover:shadow-lg transition-all duration-300 ease-out">
-            {/* Top accent bar: subtle at rest, brighter on hover */}
-            <div
-              className="absolute top-0 left-0 right-0 h-[3px] rounded-t-lg bg-blue-200 group-hover:bg-blue-500 transition-colors duration-300"
-              aria-hidden="true"
-            />
-            <div className="flex justify-center mb-4 mt-1">
-              {item.icon("w-9 h-9 text-blue-600")}
-            </div>
-            <h3 className="text-lg font-semibold text-blue-900 mb-2">
-              {item.title}
-            </h3>
-            <p className="text-gray-600 text-base leading-relaxed">{item.body}</p>
-          </div>
-        </div>
-      ))}
+      {/* Tablets and desktop: photo panels side by side. The open one is wide,
+          with a navy caption box; the others are narrow strips with the title
+          running upwards. Hover, focus or tap opens one. */}
+      <div className="hidden md:flex gap-3 h-[460px]">
+        {cards.map((item, i) => {
+          const open = deskOpen === i;
+          return (
+            <button
+              key={item.title}
+              type="button"
+              aria-expanded={open}
+              aria-controls={`why-us-desk-${i}`}
+              onClick={() => setDeskOpen(i)}
+              onMouseEnter={() => setDeskOpen(i)}
+              onFocus={() => setDeskOpen(i)}
+              className="group relative min-w-0 overflow-hidden rounded-2xl bg-[#172554] text-left transition-[flex-grow] duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#facc15]"
+              style={{ flexGrow: open ? 5 : 1, flexBasis: 0 }}
+            >
+              <Image
+                src={item.image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 70vw, 1px"
+                className="object-cover"
+                style={{ objectPosition: item.imagePosition }}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute inset-0 transition-[background-color] duration-300 motion-reduce:transition-none ${
+                  open ? "bg-linear-to-b from-transparent from-35% to-[#172554]/55" : "bg-[#172554]/72"
+                }`}
+              />
+              {/* Closed: icon at the top, title running upwards */}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 inset-y-6 flex flex-col items-center justify-between text-white transition-opacity duration-300 motion-reduce:transition-none ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              >
+                {item.icon("w-7 h-7 text-white")}
+                <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap text-xl font-bold">{item.title}</span>
+              </span>
+              {/* Open: the caption box */}
+              <span
+                id={`why-us-desk-${i}`}
+                className={`absolute left-6 bottom-6 max-w-[440px] rounded-2xl bg-[#172554] px-6 py-5 shadow-xl transition-opacity duration-300 motion-reduce:transition-none ${
+                  open ? "opacity-100 delay-200" : "opacity-0 invisible"
+                }`}
+              >
+                <span className="flex items-center gap-3 text-white text-2xl font-bold leading-tight">
+                  {item.icon("w-7 h-7 shrink-0 text-yellow-400")}
+                  {item.title}
+                </span>
+                <span className="mt-2.5 block text-blue-100 text-[17px] leading-relaxed">{item.body}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
