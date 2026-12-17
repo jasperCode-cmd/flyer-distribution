@@ -126,6 +126,26 @@ body {
   }
 }
 
+/* ── Homepage hero: the navy (#172554) shade over the drone video ── */
+/* Below 1024px, an even shade top to bottom. From 1024px up, the same shade
+   all the way across the text, which is at most 700px wide from the
+   container's left padding (so it ends at 732px, or 156px right of the
+   middle once the container is centred), then easing lighter to the right
+   edge so the houses show. Each strength keeps every line of hero text at
+   AA against the brightest pixel of the video behind it, in frames across
+   the whole loop: the light blue eyebrow over the pale sky is the line
+   that needs most (0.78, at every width). */
+.hero-video-shade {
+  background-color: rgb(23 37 84 / 0.82);
+}
+
+@media (min-width: 1024px) {
+  .hero-video-shade {
+    background-color: transparent;
+    background-image: linear-gradient(to right, rgb(23 37 84 / 0.82) max(732px, calc(50% + 156px)), rgb(23 37 84 / 0.35));
+  }
+}
+
 /* ── Web Design & SEO hero browser mockup float ── */
 @keyframes hero-mockup-float {
   0%, 100% { transform: translateY(0); }
