@@ -98,10 +98,10 @@ test("HeroVideo: a poster per screen in a <picture>, a muted looping <video> wit
   }
   assert.match(
     VIDEO_SOURCE,
-    /<picture>\s*<source media=\{WIDE\} srcSet=\{HERO_MEDIA\.wide\.poster\} width=\{1920\} height=\{1080\} \/>[\s\S]*?<img\s+src=\{HERO_MEDIA\.narrow\.poster\}\s+alt=""\s+width=\{608\}\s+height=\{1080\}\s+fetchPriority="high"\s+className="absolute inset-0 h-full w-full object-cover"\s+\/>\s*<\/picture>/
+    /<picture>\s*<source media=\{WIDE\} srcSet=\{HERO_MEDIA\.wide\.poster\} width=\{1920\} height=\{1080\} \/>[\s\S]*?<img\s+src=\{HERO_MEDIA\.narrow\.poster\}\s+alt=""\s+width=\{608\}\s+height=\{1080\}\s+fetchPriority="high"\s+className="absolute inset-0 h-full w-full object-cover transform-gpu backface-hidden"\s+\/>\s*<\/picture>/
   );
   const video = /<video\s+ref=\{videoRef\}([\s\S]*?)\/>/.exec(VIDEO_SOURCE)![1];
-  for (const attribute of ["muted", "loop", "playsInline", 'preload="none"', 'aria-hidden="true"', 'className="absolute inset-0 h-full w-full object-cover"']) {
+  for (const attribute of ["muted", "loop", "playsInline", 'preload="none"', 'aria-hidden="true"', 'className="absolute inset-0 h-full w-full object-cover transform-gpu backface-hidden"']) {
     assert.ok(new RegExp(`(^|\\s)${attribute.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`).test(video), attribute);
   }
   // No source, poster or autoplay in the page: the script chooses the file once the page has loaded.

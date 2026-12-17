@@ -132,7 +132,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
           width={608}
           height={1080}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transform-gpu backface-hidden"
         />
       </picture>
       <video
@@ -144,10 +144,13 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
         disablePictureInPicture
         disableRemotePlayback
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transform-gpu backface-hidden"
       />
-      {/* The navy shade: see .hero-video-shade in globals.css. */}
-      <div aria-hidden="true" className="hero-video-shade absolute inset-0" />
+      {/* The navy shade: see .hero-video-shade in globals.css. The poster,
+          video and shade each sit on their own GPU layer (transform-gpu), so
+          the browser doesn't repaint the shade separately from the video
+          while scrolling, which made it flicker. */}
+      <div aria-hidden="true" className="hero-video-shade absolute inset-0 transform-gpu backface-hidden" />
       {children}
       <button
         type="button"
